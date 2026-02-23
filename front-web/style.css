@@ -1,0 +1,417 @@
+/* CSS Design System - Seda & Olivo */
+
+:root {
+    /* Colors */
+    --clr-bg: #050510;
+    --clr-white: #f8f9fa;
+    --clr-turquoise: #00f2fe;
+    --clr-magenta: #fb00ff;
+    --clr-aegean: #0077be;
+    --clr-santorini: #e1f5fe;
+
+    --grad-primary: linear-gradient(135deg, var(--clr-turquoise), var(--clr-magenta));
+    --grad-rainbow: linear-gradient(90deg,
+            #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff);
+
+    /* Fonts */
+    --font-main: 'Inter', sans-serif;
+    --font-title: 'Playfair Display', serif;
+
+    /* Transitions */
+    --trans-fast: 0.3s ease;
+    --trans-slow: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--clr-bg);
+    color: var(--clr-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 5, 16, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav a {
+    color: var(--clr-white);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: var(--trans-fast);
+}
+
+nav a:hover {
+    color: var(--clr-turquoise);
+    text-shadow: 0 0 10px var(--clr-turquoise);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(rgba(5, 5, 16, 0.7), rgba(5, 5, 16, 0.7)), url('assets/img/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 0 10%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-family: var(--font-title);
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease;
+}
+
+.gradient-text {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    color: var(--clr-santorini);
+    opacity: 0.8;
+}
+
+/* Rainbow Button */
+.btn-rainbow {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+    background: #111;
+    border-radius: 50px;
+    position: relative;
+    z-index: 0;
+    transition: var(--trans-fast);
+}
+
+.btn-rainbow::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    bottom: -4px;
+    left: -4px;
+    background: var(--grad-rainbow);
+    background-size: 400%;
+    z-index: -1;
+    border-radius: 50px;
+    filter: blur(10px);
+    opacity: 0.7;
+    transition: var(--trans-fast);
+}
+
+.btn-rainbow:hover {
+    transform: scale(1.05);
+    background: transparent;
+}
+
+.btn-rainbow:hover::before {
+    opacity: 1;
+    filter: blur(20px);
+    animation: rainbowMove 3s linear infinite;
+}
+
+@keyframes rainbowMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Menu Section - Tabs Logic */
+.menu-section {
+    padding: 100px 10%;
+    background: #0a0a1a;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--clr-turquoise);
+}
+
+.tabs-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tabs-container input[type="radio"] {
+    display: none;
+}
+
+.tab-label {
+    display: inline-block;
+    padding: 1rem 2rem;
+    margin: 0 1rem 3rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: var(--trans-fast);
+}
+
+#tab-tapas:checked~label[for="tab-tapas"],
+#tab-bento:checked~label[for="tab-bento"] {
+    color: var(--clr-magenta);
+    border-bottom-color: var(--clr-magenta);
+    text-shadow: 0 0 10px var(--clr-magenta);
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+#tab-tapas:checked~#content-tapas,
+#tab-bento:checked~#content-bento {
+    display: block;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    border-left: 4px solid var(--clr-turquoise);
+    transition: var(--trans-fast);
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.menu-item h3 {
+    margin-bottom: 0.5rem;
+    color: var(--clr-turquoise);
+}
+
+.price {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--clr-magenta);
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 100px 5%;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: var(--trans-slow);
+    filter: grayscale(20%);
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+    filter: grayscale(0%) brightness(1.2);
+    box-shadow: 0 15px 40px rgba(0, 242, 254, 0.3);
+}
+
+/* Booking Section */
+.booking-section {
+    padding: 100px 10%;
+    background: var(--grad-primary);
+    display: flex;
+    justify-content: center;
+}
+
+.booking-card {
+    background: var(--clr-bg);
+    padding: 4rem;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    transition: var(--trans-fast);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--clr-turquoise);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: #00ff88;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 1.2rem;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--grad-primary);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--trans-fast);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(251, 0, 255, 0.3);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    /* Simplified for demo */
+}
